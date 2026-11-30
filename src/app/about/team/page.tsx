@@ -56,14 +56,14 @@ export default function TeamPage() {
                       : "border-t border-ink-950/10 first:border-t-0 md:odd:border-t md:[&:nth-child(2)]:border-t-0"
                   }
                 >
-                  <article className="grid h-full gap-0 sm:grid-cols-[9rem_1fr]">
-                    <div className="relative min-h-[12rem] bg-carbon-800 sm:min-h-full">
+                  <article className="grid h-full gap-0 sm:grid-cols-[13rem_1fr] lg:grid-cols-[15rem_1fr]">
+                    <div className="relative min-h-[14rem] bg-carbon-800 sm:min-h-full">
                       <Image
                         src={member.image}
                         alt={`Portrait of ${member.name}`}
                         fill
                         className="object-cover object-top"
-                        sizes="(max-width: 640px) 100vw, 144px"
+                        sizes="(max-width: 640px) 100vw, 240px"
                       />
                     </div>
                     <div className="flex flex-col p-6 md:p-8">

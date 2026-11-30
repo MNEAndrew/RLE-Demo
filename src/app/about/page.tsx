@@ -50,13 +50,15 @@ export default function AboutPage() {
               ))}
             </ul>
           </div>
-          <div className="relative min-h-[22rem] lg:col-span-6 lg:min-h-[32rem]">
+          <div className="relative flex min-h-[22rem] items-center justify-center border border-ink-950/10 bg-offwhite-50 p-10 lg:col-span-6 lg:min-h-[32rem] lg:p-16">
             <Image
-              src="/images/about-portrait.jpg"
-              alt="RLE leadership portrait"
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              src="/brand/rle-logo.svg"
+              alt="Resource Lighting & Energy logo"
+              width={420}
+              height={160}
+              className="h-auto w-full max-w-sm object-contain"
+              sizes="(max-width: 1024px) 80vw, 420px"
+              priority
             />
           </div>
         </div>
