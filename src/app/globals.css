@@ -1,26 +1,378 @@
 @import "tailwindcss";
 
+/* =============================================================================
+   RLE Design Tokens
+   Premium industrial identity for Resource Lighting & Energy
+   ============================================================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand — derived from existing RLE logo & Elementor kit */
+  --rle-cyan: #00b6cc;
+  --rle-cyan-dark: #006f7c;
+  --rle-cyan-bright: #20b9b2;
+  --rle-green: #59be84;
+  --rle-green-soft: #61ce70;
+
+  /* Surfaces */
+  --carbon-950: #070808;
+  --carbon-900: #0c0d0e;
+  --carbon-800: #141516;
+  --carbon-700: #1c1e21;
+  --carbon-600: #27292d;
+  --offwhite-50: #f8f8f6;
+  --offwhite-100: #f2f2ef;
+  --offwhite-200: #e8e8e3;
+  --white: #ffffff;
+
+  /* Text */
+  --ink-950: #0c0d0e;
+  --ink-800: #1f2124;
+  --ink-600: #5a5e66;
+  --ink-500: #6f747c;
+  --ink-400: #8b9098;
+  --ink-300: #b4b8bf;
+  --ink-200: #d6d8dc;
+
+  /* Borders */
+  --border-light: rgba(12, 13, 14, 0.1);
+  --border-light-strong: rgba(12, 13, 14, 0.18);
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-dark-strong: rgba(255, 255, 255, 0.22);
+
+  /* Semantic aliases */
+  --background: var(--offwhite-50);
+  --foreground: var(--ink-950);
+  --accent: var(--rle-cyan);
+  --accent-hover: #00a3b8;
+  --accent-muted: color-mix(in srgb, var(--rle-cyan) 14%, transparent);
+  --focus-ring: var(--rle-cyan);
+
+  /* Typography */
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Layout */
+  --container-max: 72rem;
+  --container-wide: 84rem;
+  --container-gutter: 1.25rem;
+  --header-height: 4.5rem;
+  /* DemoBanner sits above the sticky header and pushes content */
+  --demo-banner-height: 2.75rem;
+  --header-offset: calc(var(--demo-banner-height) + var(--header-height));
+  --section-y: clamp(4.5rem, 10vw, 8rem);
+  --section-y-sm: clamp(3rem, 6vw, 5rem);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --duration-slow: 500ms;
+
+  /* Radii — sharp industrial language */
+  --radius-none: 0;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-carbon-950: var(--carbon-950);
+  --color-carbon-900: var(--carbon-900);
+  --color-carbon-800: var(--carbon-800);
+  --color-carbon-700: var(--carbon-700);
+  --color-carbon-600: var(--carbon-600);
+
+  --color-offwhite-50: var(--offwhite-50);
+  --color-offwhite-100: var(--offwhite-100);
+  --color-offwhite-200: var(--offwhite-200);
+
+  --color-ink-950: var(--ink-950);
+  --color-ink-800: var(--ink-800);
+  --color-ink-600: var(--ink-600);
+  --color-ink-500: var(--ink-500);
+  --color-ink-400: var(--ink-400);
+  --color-ink-300: var(--ink-300);
+  --color-ink-200: var(--ink-200);
+
+  --color-rle-cyan: var(--rle-cyan);
+  --color-rle-cyan-dark: var(--rle-cyan-dark);
+  --color-rle-cyan-bright: var(--rle-cyan-bright);
+  --color-rle-green: var(--rle-green);
+  --color-rle-green-soft: var(--rle-green-soft);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+
+  --spacing-section: var(--section-y);
+  --spacing-section-sm: var(--section-y-sm);
+
+  --max-width-container: var(--container-max);
+  --max-width-container-wide: var(--container-wide);
+
+  --breakpoint-xs: 480px;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --container-gutter: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --container-gutter: 2.5rem;
+  }
+}
+
+/* =============================================================================
+   Base
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+  border-radius: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--container-gutter);
+  top: 0.75rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  background: var(--white);
+  color: var(--ink-950);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--border-light-strong);
+  transition: transform var(--duration-fast) var(--ease-out-quart);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--rle-cyan) 28%, transparent);
+  color: var(--ink-950);
+}
+
+/* Focus — accessible, brand-aligned */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* =============================================================================
+   Typography utilities
+   ============================================================================= */
+
+.text-display-2xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7.5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.text-display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.text-display-sm {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.text-body-lg {
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+}
+
+.text-body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.text-body-sm {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+.text-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.text-stat {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* =============================================================================
+   Layout helpers
+   ============================================================================= */
+
+.hairline {
+  border-color: var(--border-light);
+}
+
+.hairline-dark {
+  border-color: var(--border-dark);
+}
+
+.section-rule {
+  height: 1px;
+  width: 100%;
+  background: var(--border-light);
+}
+
+.section-rule-dark {
+  height: 1px;
+  width: 100%;
+  background: var(--border-dark);
+}
+
+.accent-mark {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Image treatment for cinematic industrial photography */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--carbon-800);
+}
+
+.media-frame img,
+.media-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 8, 8, 0.55) 0%,
+      rgba(7, 8, 8, 0.35) 40%,
+      rgba(7, 8, 8, 0.72) 100%
+    );
+  pointer-events: none;
+}
+
+.media-overlay-side {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 8, 8, 0.78) 0%,
+      rgba(7, 8, 8, 0.45) 45%,
+      rgba(7, 8, 8, 0.2) 100%
+    );
+  pointer-events: none;
 }
